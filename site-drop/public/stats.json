@@ -1,9 +1,9 @@
 {
   "schema": "extropy.stats.v1",
-  "updated_at": "2026-12-16T02:09:22.523Z",
+  "updated_at": "2026-12-16T16:58:45.192Z",
   "note": "Each field is a count from a named public source. Null means that source could not be read. Null is not zero. An empty list that was actually read is zero.",
-  "stars": 3,
-  "forks": 0,
+  "stars": null,
+  "forks": null,
   "open_problems": 2,
   "loops": null,
   "supporters": null,
