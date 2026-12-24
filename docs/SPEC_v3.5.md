@@ -297,7 +297,7 @@ L  = clip(H_cap · S · κ · CT_W · β, 0, 1)
 EP = XP · L + λ · L
 ```
 
-Then clip EP to the list price. Burns in that sale. Official skins show **cash collected and the remainder**, not raw XP on a forehead.
+Apply at most `list price × H_cap` to this ticket (§8.3). EP burns in that sale. Official skins show **cash collected and the remainder**, not raw XP on a forehead.
 
 | Letter | Job |
 |---|---|

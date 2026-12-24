@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { packageClaim, closeLoop, ringTill } from './lib.js';
+import { packageClaim, closeLoop, ringTill, tillSpark } from './lib.js';
 
 describe('SignalFlow packager', () => {
   it('faces do not mint — packaging only', () => {
@@ -40,5 +40,46 @@ describe('SignalFlow packager', () => {
     expect(sale.strip.class).toBe('till.sale');
     expect(sale.spark.burned).toBe(true);
     expect(sale.cash).toBeGreaterThanOrEqual(0);
+  });
+});
+
+describe('ticket limits', () => {
+  it('respects the normalized cap, including legacy H and explicit zero', () => {
+    const cases = [
+      [{}, 10],
+      [{ H: 0.25 }, 5],
+      [{ H: 1, H_cap: 0 }, 0],
+      [{ H_cap: -1 }, 0],
+      [{ H_cap: 1.5 }, 20],
+      [{ H_cap: 1 }, 20],
+      [{ H_cap: 0.5, S: 0.5 }, 10],
+    ] as const;
+    for (const [factors, expected] of cases) {
+      const { spark, cash } = ringTill({
+        xpStanding: 100,
+        standing: { CT: 1, listPrice: 20, ...factors },
+      });
+      expect(spark.EP).toBe(expected);
+      expect(cash).toBe(20 - expected);
+    }
+  });
+
+  it('applies the cap once to the ticket and leaves an unpriced preview raw', () => {
+    const standing = { H_cap: 0.25, CT: 1, lambda: 0 };
+    expect(tillSpark(100, standing).EP).toBe(25);
+    for (const xp of [19.999, 20, 20.001]) {
+      const { spark, cash } = ringTill({ xpStanding: xp, standing: { ...standing, listPrice: 20 } });
+      expect(spark.L).toBe(0.25);
+      expect(spark.EP).toBeCloseTo(Math.min(xp / 4, 5), 10);
+      expect(cash + spark.EP).toBeCloseTo(20, 10);
+    }
+  });
+
+  it('never applies a preview to a missing or invalid ticket', () => {
+    for (const listPrice of [undefined, -1, 0, NaN, Infinity]) {
+      const { spark, cash } = ringTill({ xpStanding: 100, standing: { CT: 1, listPrice } });
+      expect(spark.EP).toBe(0);
+      expect(cash).toBe(0);
+    }
   });
 });

@@ -124,8 +124,10 @@ export function ringTill(input: {
   evidenceRoot?: string;
 }): { strip: ClassStrip; spark: TillSparkResult; cash: number } {
   const packed = packageClaim({ face: 'merchant-till', class: 'till.sale', evidenceRoot: input.evidenceRoot });
-  const spark = tillSpark(input.xpStanding, input.standing);
-  const list = input.standing.listPrice ?? 0;
+  // A sale always has a price. Never apply an unpriced preview to a missing ticket.
+  const price = input.standing.listPrice ?? 0;
+  const list = Number.isFinite(price) ? Math.max(0, price) : 0;
+  const spark = tillSpark(input.xpStanding, { ...input.standing, listPrice: list });
   return {
     strip: packed.strip,
     spark,
