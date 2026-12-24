@@ -13,10 +13,10 @@ function ctW({ U, rhoW, C, P, F }) {
 }
 
 function ticket({ listPrice, xp, H_cap, S, kappa, CT, beta = 1, lambda = 0.15 }) {
-  const clip01 = (n) => (Number.isFinite(n) ? Math.min(1, Math.max(0, n)) : 0);
-  const L = clip01(H_cap * S * kappa * CT * beta);
+  const cap = clip01(H_cap);
+  const L = clip01(cap * clip01(S) * kappa * CT * beta);
   const EP = L > 0 ? xp * L + lambda * L : 0;
-  const touch = Math.min(listPrice, EP);
+  const touch = Math.min(listPrice * cap, EP);
   const cash = Math.max(0, listPrice - touch);
   return {
     listPrice,

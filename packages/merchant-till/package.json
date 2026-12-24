@@ -7,6 +7,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "start": "node dist/index.js",
+    "test": "node --import tsx --test test/sale.test.mjs",
     "demo": "node till.mjs",
     "dev": "tsx watch src/index.ts"
   },

@@ -6,7 +6,7 @@
  * XP(n) = XP · 0.99ⁿ
  *
  * L  = clip(H_cap · S · κ · CT_W · β, 0, 1)
- * EP = XP · L + λ · L     clipped to the list price
+ * EP = min(XP · L + λ · L, listPrice · H_cap) on a priced ticket
  *
  * CT_W is the community meter. Same readout at every compatible till.
  * H_cap is this till this pocket. Auto from signed cash. Training pocket remainder is 0.
@@ -48,7 +48,7 @@ export interface XPFormulaResult {
 export interface LocalStandingInputs {
   /** This till this pocket. Auto from signed cash. 0 during training. */
   H_cap?: number;
-  /** Alias for H_cap when S is omitted. */
+  /** Legacy alias used when H_cap is omitted. */
   H?: number;
   /** This person at this house. Default 1 if omitted. */
   S?: number;
@@ -60,7 +60,7 @@ export interface LocalStandingInputs {
   beta?: number;
   /** Floor coefficient so thin XP cannot zero a real L. Default 0.15. */
   lambda?: number;
-  /** Clip spark to the sticker. */
+  /** Price before the adjustment. Omit only for an unpriced preview. */
   listPrice?: number;
 }
 
@@ -171,9 +171,13 @@ export function clip01(n: number): number {
   return Math.min(1, Math.max(0, n));
 }
 
+function houseCap(inputs: LocalStandingInputs): number {
+  return clip01(inputs.H_cap ?? inputs.H ?? DEFAULT_H_CAP);
+}
+
 /** L = clip(H_cap · S · κ · CT_W · β, 0, 1) */
 export function computeL(inputs: LocalStandingInputs): number {
-  const Hcap = clip01(inputs.H_cap ?? inputs.H ?? DEFAULT_H_CAP);
+  const Hcap = houseCap(inputs);
   const S = clip01(inputs.S ?? DEFAULT_S);
   const kappa = inputs.kappa ?? 1;
   const beta = inputs.beta ?? 1;
@@ -189,10 +193,12 @@ export function computeEP(xp: number, L: number, lambda = DEFAULT_EP_FLOOR): num
 
 export function sparkTill(xp: number, standing: LocalStandingInputs): TillSparkResult {
   const L = computeL(standing);
-  let EP = computeEP(xp, L, standing.lambda ?? DEFAULT_EP_FLOOR);
-  if (standing.listPrice != null && Number.isFinite(standing.listPrice)) {
-    EP = Math.min(Math.max(0, standing.listPrice), EP);
-  }
+  const raw = computeEP(xp, L, standing.lambda ?? DEFAULT_EP_FLOOR);
+  const price = standing.listPrice;
+  // SPEC §8.3 caps the ticket independently of the factors already included in L.
+  const EP = price === undefined
+    ? raw
+    : Math.min(raw, Number.isFinite(price) ? Math.max(0, price) * houseCap(standing) : 0);
   return { L, EP, burned: true };
 }
 
