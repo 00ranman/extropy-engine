@@ -1,7 +1,7 @@
 import express from 'express';
 import { ringTill } from '@extropy/signalflow';
 
-export const app = express();
+export const app: express.Express = express();
 app.use(express.json());
 
 app.get('/health', (_req, res) => {
