@@ -11,7 +11,7 @@ Picture: [`engine.svg`](architecture/engine.svg)
 
 ## What this is
 
-Same loop everywhere: post, do, confirm. SignalFlow packages the claim. The kernel mints. A face is a seat, not a religion.
+**Post the work, run the agreed test and record the result.** A signature attests to the reading. Closing requires measured evidence. A closed repair tells us what passed then. Check again in use. The new inspection can earn XP for resolving uncertainty whether the repair holds or fails. Keep both records and count each contribution once. [Try it](https://extropyengine.com/demo/run-a-claim/#inspection). SignalFlow packages the claim. The kernel applies the mint rules.
 
 ## Faces (same protocol)
 
@@ -70,7 +70,7 @@ flowchart TB
   subgraph kernel["Kernel"]
     DAG["DAG vertex\nclass strip public · identity ZKP · sealed bytes"]
     LOOK["LOOK vertex — no validator class"]
-    CLOSE["Close — both edges agree"]
+    CLOSE["Close on verified result<br/>both edges agree"]
     XP["XP = R × F × ΔS × (w·E) × log(1/Tₛ)\nslam window · instant = 0"]
     LEAK["Leak 0.99ⁿ — idle 10-day ticks"]
     BURN["Late burn / late mint — no expiry"]

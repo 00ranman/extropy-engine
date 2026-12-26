@@ -23,6 +23,12 @@ Validation is just another task. It reduces disorder about the state of a claim:
 
 Because validation is a task, it is performed by contributors. There is no separate population. The same person who writes code on Monday scores a blind slice on Tuesday and, on Wednesday, completes a quest whose output silently confirms or contradicts a third party's earlier claim. All three are entropy-reducing tasks. None of them carry a special "validator" badge.
 
+## Does it still work?
+
+Swing a gate ten times. The first swing tests the latch and the other nine retest it. If it catches nine times, a repair that required ten is still open. The person who found the miss can still have completed the inspection. If all ten pass, check again in ordinary use. A dated pass answers a question about that visit.
+
+The same thing happens at a counter. Wipe off what accumulated through lunch. Check the surface again after the dinner rush. A clean result can settle a fresh question. Cleaning removes buildup. Testing can reduce uncertainty. Each task needs a declared measure, new evidence and a verified reduction to earn XP. Replaying a reading, duplicating a claim or adding signatures cannot count that work again. F discounts repeats in the same class. [Try a pass, a miss and a repeat](https://extropyengine.com/demo/run-a-claim/#inspection).
+
 ## The part people miss: blind, implicit validation
 
 Most validation in the mesh is not someone explicitly clicking "approve." It is implicit and frequently invisible to the performer.

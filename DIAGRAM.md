@@ -6,7 +6,7 @@ Locked picture: [`docs/architecture/engine.svg`](docs/architecture/engine.svg)
 
 Codex v2.1 stays signed. This map is what 3.0 must teach. Letters: https://extropyengine.com/key · meters: https://extropyengine.com/docs/METER-MATH.md · spec: [`docs/SPEC_v3.5.md`](docs/SPEC_v3.5.md) · capture: [`docs/CODEX_3_NOTES.md`](docs/CODEX_3_NOTES.md)
 
-Same product everywhere: **post → do → confirm**. Confirmation is the receipt.
+**Post the work, run the agreed test and record the result.** A signature attests to the reading. Closing requires measured evidence. A closed repair tells us what passed then. Check again in use. The new inspection can earn XP for resolving uncertainty whether the repair holds or fails. Keep both records and count each contribution once. [Try it](https://extropyengine.com/demo/run-a-claim/#inspection).
 
 ---
 
@@ -25,7 +25,7 @@ flowchart LR
   subgraph ENGINE["ENGINE — one router"]
     SF["SignalFlow<br/>proposes ΔS<br/>PSLL on your disk<br/>you do not type the mint"]
     VTX["write vertex<br/>state = open"]
-    EDGES{"both edges agree?"}
+    EDGES{"verified positive ΔS<br/>and both edges agree?"}
     FAIL["fail closed<br/>XP = 0"]
   end
 

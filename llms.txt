@@ -12,6 +12,8 @@ Spine: SignalFlow — the only router. Assistant you trust + PSLL + public class
 PSLL = Personal Signed Local Log. File on YOUR disk. Mesh gets receipts, not the diary.
 Identity: did:key on YOUR node. No Google. No KYC. No registrar.
 
+Ongoing verification. A close records what held during that check. Each swing after the first retests the gate. Check again after a pass, during routine use and as conditions change. A 9/10 can leave a repair open and complete an inspection. A later 10/10 can tell us it still works. A fresh inspection can earn separate XP for verified uncertainty reduced. A signature alone, replay or duplicate repair adds no ΔS. F (Frequency of Decay) discounts repeated work in a class. See https://extropyengine.com/math#inspection and https://extropyengine.com/demo/run-a-claim/#inspection.
+
 DAG vertex = three envelopes:
   A public class strip (class, mapper, ΔS, U, buckets, hashes, state, opaque parents). SignalFlow scours A. No LOOK.
   B ZKP (circuit, not a model): unique in this DFAO, signer bound to strip, confirmed this loop, band if asked, not slashed. DID off the row.

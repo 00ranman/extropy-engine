@@ -30,6 +30,8 @@ Honest contribution is cheaper than farming a bag because there is no bag.
 
 ### XP — minted on every closed loop with verified ΔS > 0
 
+**Does it still work?** A gate catching ten times tells you what happened on that visit. Check again. An inspection that catches a miss can succeed while the repair stays open. A fresh pass can also resolve uncertainty. Either inspection can earn its own XP with verified evidence. The repair counts once. [Try it](https://extropyengine.com/demo/run-a-claim/#inspection) · [How validation works](docs/VALIDATION_IS_EMERGENT.md)
+
 ```
 XP = R × F × ΔS × (w · E) × log(1/Tₛ)
 ```
@@ -101,7 +103,7 @@ The split exists so standing cannot buy votes and a skill stamp cannot print XP.
 ```mermaid
 flowchart TB
   DID["did:key on YOUR node"] --> FACES
-  subgraph FACES["FACES — post, do, confirm"]
+  subgraph FACES["FACES — post, do, measure, confirm"]
     LF[LocalFlow]
     HF[HomeFlow]
     QM[Quest market]
@@ -113,7 +115,7 @@ flowchart TB
   TILL --> SF
   SF["SignalFlow — assistant + PSLL + class-strip priors<br/>proposes ΔS · you do not type the mint"]
   SF --> LOOK["LOOK · both edges · volunteer slices<br/>no validator class"]
-  LOOK -->|agree| CLOSED[loop.closed]
+  LOOK -->|verified reduction and agreement| CLOSED[loop.closed]
   LOOK -->|fail| NOMINT[XP = 0]
   CLOSED --> XP["XP = R × F × ΔS × (w·E) × log(1/Ts)<br/>R = rarity of the action class, not reputation"]
   XP --> CT[CT_W]

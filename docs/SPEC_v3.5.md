@@ -471,6 +471,10 @@ When you see “validator” in this repo, read it as **a contributor while they
 
 Mint at close. Looking is a vertex. Parts of a claim, more than once, later. One neighbor is evidence, not a gavel. Self-close is valid.
 
+**Reading note, 26 December 2026. Ongoing checks.** A repair and its inspection answer different questions. The repair needs ten straight latches without help. Swing one tests the latch. The next nine retest it. A complete record of nine successes and a miss leaves the repair open and can finish the inspection. Ten successes document that visit. The gate can be tested again tomorrow even if all ten passed.
+
+A fresh inspection can earn its own XP when the evidence shows a verified reduction in uncertainty within its declared boundary. This can happen whether the gate holds or fails. Keep the earlier readings. A failure today can call for new work without invalidating yesterday’s pass. Signing again or replaying the same reading supplies no new ΔS. F discounts repeats in the same class. See the [worked example](https://extropyengine.com/demo/run-a-claim/#inspection).
+
 Most validation is blind or implicit:
 
 1. **Blind slicing.** A claim is split into 1/10th slices and routed to contributors who only see their slice. Aggregation produces the signal. The performer often does not know whose work they scored.
@@ -488,7 +492,7 @@ A panopticon is one tower that can see every diary. This has neither. The PSLL i
 
 Stop attributing SignalFlow's job to LocalFlow.
 
-**LocalFlow** replaces the pile: Uber, Lyft, DoorDash, Grubhub, plus the errand you cannot run because you do not have a car and someone else uses theirs. Post it. Someone nearby does it. You confirm. Confirmation is a receipt. Users never have to say XP. Density in a zone is still the remaining bootstrap problem.
+**LocalFlow** replaces the pile: Uber, Lyft, DoorDash, Grubhub, plus the errand you cannot run because you do not have a car and someone else uses theirs. Post it. Someone nearby does it. You confirm the measured result. The receipt includes what was tested and what happened. Users never have to say XP. Density in a zone is still the remaining bootstrap problem.
 
 **HomeFlow** is the household. Own lawn, meals, kids, the hinge. Same mint. You-mow-yours is one house taking care of itself. Neighbor-mows-yours is two households. Same physical ΔS. F still applies if it is every Saturday.
 
@@ -509,7 +513,7 @@ The assistant you trust *is* the UI. Character-sheet-ish is a sketch, not a spec
 2. SignalFlow talks to your LLM and the network: what is this task, how long did it take.
 3. Supporting documentation attaches — before/after photos, etc. DAG stores them so they can be referenced later.
 4. SignalFlow + LLM propose an approximate ΔS (if-then / smart-contract shaped).
-5. Other side agrees → XP mints. Leak starts.
+5. Both edges agree on the measured result. Verified positive ΔS and the mint conditions apply. XP mints at close. Leak starts.
 6. Lookers attach later, in parts. Late burn has no expiry.
 
 Work-for-a-boss is one input. Living was never inside that box. Anything verifiable: self-report, sensor, claim, assistant — then the other side agrees.
@@ -641,7 +645,7 @@ Full spec: [`architecture/SUBSTRATE.md`](../architecture/SUBSTRATE.md).
 OPEN → VALIDATING → CONSENSUS → CLOSED. FAILED or ISOLATED if it does not close (integrity quarantine).
 
 - **OPEN** — Task posted. Vertex on the DAG with causal parents. Evidence can hang off it.
-- **CLOSED** — Agreement. XP mints. Leak starts. Burnable immediately.
+- **CLOSED** — Agreement on the measured outcome for that interval. Mint conditions apply. Leak starts. Burnable immediately. Later checks can add evidence.
 - **BURNED** — A later verdict on that vertex. Same machine as late mint, the other way.
 - **FAILED / ISOLATED** — Did not close, or integrity quarantine.
 

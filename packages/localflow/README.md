@@ -17,20 +17,23 @@ Each completed task is a **loop** in the Extropy Engine sense:
 Client posts task → LOOPOPEN vertex written
 Driver accepts
 Driver completes task
-Client confirms → LOOPCLOSE + XP mint (leak starts)
+Client confirms → LOOPCLOSE + XPMINT_PROVISIONAL (can be zero)
 Lookers attach later. Burn anytime. No settle window.
 ```
 
-The convergence vertex appears in both the client's and driver's person-DAG. Minting requires multi-party convergence — solo actions cannot mint XP. This is the structural fraud resistance built into the protocol.
+The client and driver appear on this two-party delivery record.
 
-## XP Formula
+**Prototype limit.** The [confirm route](src/routes/tasks.ts) calls [emitLoopClose](src/dag.ts) on a completed task. This path passes the errand class to SignalFlow without an instrument reading. [SignalFlow](../signalflow/src/lib.ts) can supply a positive class estimate. A provisional event on this path does not establish that someone ran the agreed test or inspected a later delivery.
 
-```
-XP = R × F × ΔS × (w · E) × log(1 + Ts)
-EP = XP × L
-```
+## What was verified?
 
-See `src/xp.ts` for implementation. Default LocalFlow weights: economic (45%) + temporal (20%) entropy heavy.
+The steps above describe the package events. At the protocol level, confirmation attests to a measured result. A signature alone cannot establish ΔS. If the order arrived short, the delivery is unresolved. The person who counted the items can still have done a complete inspection. Check the next order even after a perfect delivery. A fresh inspection can earn its own XP for verified uncertainty reduced. Reusing an earlier count adds no evidence.
+
+See [the live meter](https://extropyengine.com/math#inspection) for the protocol formula and [the example](https://extropyengine.com/demo/run-a-claim/#inspection) for the difference between the two claims.
+
+## Where the calculation lives
+
+[`src/xp.ts`](src/xp.ts) passes supplied ΔS to SignalFlow. [The shared calculation](../xp-formula/src/index.ts) uses XP = R × F × ΔS × (w · E) × log(1/Tₛ). The slam window caps the log term at 0.3 with the default λ of 0.001 per second and 300-second cap. F is Frequency of Decay. It discounts repeated work in a class.
 
 ## API
 
@@ -44,7 +47,7 @@ See `src/xp.ts` for implementation. Default LocalFlow weights: economic (45%) + 
 | GET | `/tasks/open/:zone` | Open tasks in zone |
 | PATCH | `/tasks/:id/accept` | Driver accepts |
 | PATCH | `/tasks/:id/complete` | Driver marks done |
-| PATCH | `/tasks/:id/confirm` | Client confirms — triggers LOOPCLOSE + XPMINT |
+| PATCH | `/tasks/:id/confirm` | Client confirms receipt. See the prototype limit above. |
 | GET | `/tasks/:id/dag` | DAG audit trail for task |
 | GET | `/health` | Liveness |
 | GET | `/mesh/vertices` | All DAG vertices (internal only) |
